@@ -1,0 +1,366 @@
+/* Fixes for embedded browsers and local preview */
+#preloader,
+#loader {
+  display: none !important;
+}
+
+#intro {
+  background-color: #0f1419 !important;
+  background-image: url(../images/intro-bg-professional.jpg) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: scroll !important;
+  min-height: 100vh !important;
+  height: auto !important;
+  width: 100% !important;
+  display: table !important;
+}
+
+.intro-overlay {
+  display: block !important;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 20, 0.72) 0%,
+    rgba(10, 14, 20, 0.55) 50%,
+    rgba(10, 14, 20, 0.78) 100%
+  ) !important;
+  opacity: 1 !important;
+}
+
+header .top-bar {
+  background: transparent !important;
+  min-width: auto;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100% !important;
+  left: 0 !important;
+  right: 0;
+  top: 0 !important;
+  padding: 0 3rem;
+  position: relative !important;
+  min-height: 48px !important;
+}
+
+header .logo {
+  display: none !important;
+}
+
+/* Header — always visible at 50% opacity */
+#header-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 700;
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
+}
+
+#header-shell:hover {
+  opacity: 1;
+}
+
+#header-shell header {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  z-index: 1 !important;
+  background: #1e242c;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  transform: translateY(100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.1) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+header .row {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 48px !important;
+  position: relative !important;
+}
+
+.menu-toggle {
+  display: none !important;
+}
+
+#main-nav-wrap {
+  position: static !important;
+  width: auto !important;
+  top: auto !important;
+  left: auto !important;
+}
+
+.main-navigation {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  list-style: none;
+}
+
+.main-navigation > li {
+  display: block !important;
+  height: auto;
+  text-align: center;
+  padding: 0;
+}
+
+.main-navigation li a {
+  display: inline-block !important;
+  padding: 0.65rem 1rem !important;
+  line-height: 1 !important;
+  font-size: 1.1rem;
+  letter-spacing: 0.1rem;
+  white-space: nowrap;
+  writing-mode: horizontal-tb !important;
+  color: #9aa3ad !important;
+  border-radius: 4px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.main-navigation li a:hover {
+  padding-left: 1rem !important;
+  color: #22c997 !important;
+  background: rgba(34, 201, 151, 0.14) !important;
+}
+
+.main-navigation li.current > a {
+  color: #00accc !important;
+  background: rgba(0, 172, 204, 0.16) !important;
+  box-shadow: inset 0 -2px 0 #00accc;
+}
+
+@media only screen and (max-width: 1024px) {
+  header .top-bar {
+    left: 0 !important;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  header .top-bar {
+    justify-content: flex-start;
+    padding: 0 1.5rem;
+  }
+
+  .menu-toggle {
+    display: block !important;
+    float: none;
+    margin: 0;
+  }
+
+  #main-nav-wrap {
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    width: 100% !important;
+  }
+
+  .main-navigation {
+    display: none;
+    flex-direction: column !important;
+    align-items: stretch;
+    background: rgba(0, 0, 0, 0.92) !important;
+    padding: 1rem 2rem 2rem !important;
+    width: 100% !important;
+  }
+
+  .main-navigation li a {
+    padding: 1rem 0 !important;
+    text-align: left;
+  }
+}
+
+html.no-js #intro,
+html.no-js body {
+  visibility: visible;
+}
+
+.pace,
+.pace-progress,
+.pace-activity {
+  display: none !important;
+}
+
+.intro-info img {
+  display: none !important;
+}
+
+#about .section-intro {
+  max-width: 960px;
+}
+
+.intro-info {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.intro-info .lead {
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  text-align: center;
+}
+
+/* Skill bars: hide % badges, add missing widths, move section up */
+.skill-bars {
+  margin-top: 2rem !important;
+}
+
+.skill-bars li .progress span {
+  display: none !important;
+}
+
+.skill-bars li .percent91 { width: 91%; }
+.skill-bars li .percent92 { width: 92%; }
+.skill-bars li .percent96 { width: 96%; }
+.skill-bars li .percent97 { width: 97%; }
+.skill-bars li .percent98 { width: 98%; }
+
+/* Project portfolio cards */
+.project-thumb,
+.project-modal-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  background: linear-gradient(135deg, #002b33, #00accc);
+  transition: transform 0.5s ease-in-out;
+}
+
+.project-thumb span,
+.project-modal-media span {
+  color: rgba(255, 255, 255, 0.92);
+  font-family: "poppins-semibold", sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.05rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+#portfolio .folio-item:hover .project-thumb {
+  transform: scale(1.05);
+}
+
+.project-modal-media {
+  min-height: 220px;
+}
+
+.project-thumb--fisioly { background: linear-gradient(135deg, #005f73, #00b4d8); }
+.project-thumb--mordomize { background: linear-gradient(135deg, #1b4332, #52b788); }
+.project-thumb--crewai { background: linear-gradient(135deg, #1a1a2e, #e94560); }
+.project-thumb--chatiops { background: linear-gradient(135deg, #0d1b2a, #118ab2); }
+.project-thumb--vtex { background: linear-gradient(135deg, #f72585, #7209b7); }
+.project-thumb--thumame { background: linear-gradient(135deg, #3d405b, #e07a5f); }
+.project-thumb--crieff { background: linear-gradient(135deg, #2d6a4f, #95d5b2); }
+.project-thumb--taxtitans { background: linear-gradient(135deg, #14213d, #fca311); }
+.project-thumb--mithril { background: linear-gradient(135deg, #212529, #6c757d); }
+.project-thumb--mycontent { background: linear-gradient(135deg, #5c4d7d, #c77dff); }
+.project-thumb--norfolk { background: linear-gradient(135deg, #1d3557, #457b9d); }
+.project-thumb--ddb { background: linear-gradient(135deg, #4a3728, #a68a64); }
+.project-thumb--superai { background: linear-gradient(135deg, #03045e, #00b4d8); }
+
+/* Services carousel — highlighted nav buttons */
+#services .owl-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  margin-top: 2rem;
+}
+
+#services .owl-buttons {
+  display: contents;
+}
+
+#services .owl-pagination {
+  order: 2;
+  width: auto;
+  margin: 0;
+}
+
+#services .owl-prev {
+  order: 1;
+}
+
+#services .owl-next {
+  order: 3;
+}
+
+#services .owl-prev,
+#services .owl-next {
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 2px solid #00accc;
+  border-radius: 50%;
+  color: #00accc;
+  background: rgba(0, 172, 204, 0.14);
+  box-shadow: 0 4px 14px rgba(0, 172, 204, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  line-height: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+}
+
+#services .owl-prev::before,
+#services .owl-next::before {
+  font-family: FontAwesome;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+#services .owl-prev::before {
+  content: "\f104";
+}
+
+#services .owl-next::before {
+  content: "\f105";
+}
+
+#services .owl-prev:hover,
+#services .owl-next:hover {
+  background: #00accc;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 172, 204, 0.42);
+}
+
+#services .owl-prev.is-hidden,
+#services .owl-next.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
